@@ -1,5 +1,5 @@
-const DATA_DIR = window.DATA_BASE || "../data";
-const BACK_PAGE = window.MENU_PAGE || "../main.html";
+const DATA_DIR = window.DATA_BASE || ".";
+const BACK_PAGE = window.MENU_PAGE || "main.html";
 
 let exam = null;
 let index = 0;
@@ -12,7 +12,7 @@ let examKey = "";
 function loadExam(file) {
   examKey = `longExamSession_${file}`;
 
-  fetch(`${DATA_DIR}/exams/${file}`)
+  fetch(`${DATA_DIR}/${file}`)
     .then(res => res.json())
     .then(data => {
       exam = data;
