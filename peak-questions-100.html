@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Peak Questions 100</title>
+  <link rel="stylesheet" href="../../css/quiz.css" />
+</head>
+<body>
+
+  <!-- EXAM SELECTION -->
+  <div class="card" id="quizSelect">
+    <h1>Peak Questions 100</h1>
+
+    <button onclick="loadExam('peak-questions-100.json')">
+      Peak Questions 100 – Alberta Level 2 (100 Questions)
+    </button>
+
+    <button class="secondary" onclick="window.location.href='../../level2.html'">
+      Back to Level 2
+    </button>
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div class="card hidden" id="intro">
+    <h1 id="title"></h1>
+    <p>Total Questions: <strong id="count"></strong></p>
+    <p>Passing Grade: <strong>80%</strong></p>
+
+    <button onclick="startExam()">Start Exam</button>
+    <button class="secondary" onclick="window.location.reload()">Cancel</button>
+  </div>
+
+  <!-- EXAM SCREEN -->
+  <div class="card hidden" id="exam">
+    <div id="progress"></div>
+
+    <h2 id="question"></h2>
+
+    <div id="choices"></div>
+
+    <div class="nav-buttons">
+      <button onclick="prevQuestion()">Previous</button>
+      <button onclick="nextQuestion()">Next</button>
+      <button class="secondary" onclick="saveAndExit()">Save for Later</button>
+    </div>
+
+    <div id="questionNav" class="question-nav"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="card hidden" id="result">
+    <h1 id="status"></h1>
+    <p>Your Score: <strong><span id="score"></span>%</strong></p>
+
+    <button onclick="reviewExam()">Review Answers</button>
+    <button onclick="retakeExam()">Retake Exam</button>
+    <button class="secondary" onclick="window.location.href='../../level2.html'">
+      Back to Level 2
+    </button>
+  </div>
+
+  <!-- REVIEW SCREEN -->
+  <div class="card hidden" id="review"></div>
+
+  <!-- EXAM ENGINE (shows each answer's explanation on the Review screen) -->
+  <script>
+    window.DATA_BASE = "../../data/level2";
+    window.MENU_PAGE = "../../level2.html";
+  </script>
+  <script src="../../js/exams.js"></script>
+
+</body>
+</html>
